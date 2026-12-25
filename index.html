@@ -1,0 +1,867 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Love | Our Year Together ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --purple: #9b78c9;
+  --dark: #51396d;
+  --light: #f6efff;
+  --pink: #f5d9ed;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--dark);
+  background: linear-gradient(135deg, #f9efff, #eee0ff, #fff2f8);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 55px 20px 110px;
+  text-align: center;
+  animation: fadeIn .7s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1, h2 {
+  font-family: 'Great Vibes', cursive;
+  color: var(--dark);
+  font-weight: normal;
+}
+
+h1 {
+  font-size: clamp(3rem, 9vw, 5.5rem);
+}
+
+h2 {
+  font-size: clamp(2.5rem, 7vw, 4rem);
+}
+
+.subtitle {
+  margin: 15px auto 30px;
+  max-width: 650px;
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 12px 25px;
+  background: var(--purple);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: .25s;
+  box-shadow: 0 5px 15px #8c69b633;
+}
+
+button:hover {
+  background: var(--dark);
+  transform: translateY(-2px);
+}
+
+.navigation {
+  position: fixed;
+  bottom: 18px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  z-index: 20;
+}
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 5px;
+  background: var(--purple);
+  width: 0;
+  z-index: 30;
+  transition: width .4s;
+}
+
+.card {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 30px;
+  border-radius: 25px;
+  background: #ffffffaa;
+  box-shadow: 0 10px 35px #75539b18;
+  border: 1px solid white;
+  line-height: 2;
+}
+
+.small-heart {
+  color: #bd83c9;
+  font-size: 25px;
+  margin: 15px;
+}
+
+/* PHOTO GALLERY */
+
+.story-card {
+  background: #ffffffb8;
+  border: 1px solid white;
+  padding: 13px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px #75539b15;
+  min-width: 0;
+}
+
+.story-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 13px;
+  cursor: pointer;
+  background: #eadcf8;
+  display: block;
+}
+
+.story-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  margin: 12px 0 5px;
+  color: var(--dark);
+}
+
+.story-card p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #816b91;
+  padding: 0 5px 7px;
+}
+
+.month-section {
+  max-width: 900px;
+  margin: 45px auto;
+  padding: 25px 15px;
+  border-radius: 25px;
+  background: #ffffff65;
+  border: 1px solid #ffffffa8;
+}
+
+.month-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  margin-bottom: 6px;
+}
+
+.month-message {
+  font-size: 13px;
+  color: #896f9e;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.month-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  max-width: 650px;
+  margin: auto;
+}
+
+.month-photos .story-card img {
+  height: 250px;
+  object-fit: contain;
+}
+
+/* LOVE LETTER */
+
+.letter {
+  max-width: 700px;
+  margin: 30px auto;
+  text-align: left;
+  padding: 35px;
+  background: #fffaffcc;
+  border-radius: 20px;
+  line-height: 2.1;
+  box-shadow: 0 10px 30px #75539b18;
+  font-size: 14px;
+}
+
+/* SECRET MESSAGE */
+
+.secret-heart {
+  font-size: 90px;
+  cursor: pointer;
+  color: #b48bd9;
+  display: inline-block;
+  transition: .3s;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.12); }
+}
+
+.secret-message {
+  display: none;
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 25px;
+  border-radius: 20px;
+  background: #fffaff;
+  line-height: 2;
+}
+
+/* MUSIC */
+
+.music-button {
+  position: fixed;
+  right: 15px;
+  top: 15px;
+  z-index: 40;
+  padding: 9px 15px;
+  font-size: 11px;
+}
+
+footer {
+  margin-top: 35px;
+  font-size: 12px;
+  color: #947ca8;
+}
+
+/* PHOTO LIGHTBOX */
+
+#lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #20132def;
+  z-index: 100;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+#lightbox img {
+  max-width: 95%;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+#lightbox button {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+  .page {
+    padding: 65px 14px 100px;
+  }
+
+  .month-photos {
+    gap: 10px;
+  }
+
+  .story-card {
+    padding: 8px;
+  }
+
+  .story-card img,
+  .month-photos .story-card img {
+    height: 190px;
+    object-fit: contain;
+  }
+
+  .letter {
+    padding: 23px;
+  }
+
+  .month-section {
+    padding: 20px 10px;
+  }
+
+  .story-card h3 {
+    font-size: 14px;
+  }
+
+  .story-card p {
+    font-size: 11px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<button class="music-button" onclick="toggleMusic()" id="musicButton">
+♫ Play our song
+</button>
+
+<audio id="music" loop>
+  <source src="music/our-song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1: SURPRISE WELCOME -->
+
+<section class="page active">
+  <div style="margin-top:10vh">
+    <div class="small-heart">♡</div>
+
+    <h1>My Love</h1>
+
+    <p class="subtitle">
+      To the girl who made my year more beautiful.<br>
+      I made something special just for you.
+    </p>
+
+    <div class="card">
+      <p>12 months.</p>
+      <p>Countless memories.</p>
+      <p>One person I want beside me. ♡</p>
+
+      <div class="small-heart">✧ ♡ ✧</div>
+
+      <button onclick="showWelcomeSurprise()" id="surpriseButton">
+        🎁 Click for a Surprise ♡
+      </button>
+
+      <div id="welcomeSurprise" style="display:none;margin-top:25px;">
+
+        <h2 style="font-size:2.7rem;">
+          Surprise, my love! 💜
+        </h2>
+
+        <p style="font-size:13px;line-height:2;margin:15px 0;">
+          Before you open this little gift, I want you to know
+          that you are one of the most beautiful parts of my life.
+          Every memory with you means so much to me.
+        </p>
+
+        <p style="font-size:14px;margin-bottom:20px;">
+          I made this little journey just for us.
+          I hope you love it. ♡
+        </p>
+
+        <button onclick="openOurStory()">
+          Open My Surprise →
+        </button>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 2: OUR STORY -->
+
+<section class="page">
+  <h2>Our Little Story</h2>
+
+  <p class="subtitle">
+    Every picture holds a moment. Every moment holds a feeling.
+    And every feeling reminds me how lucky I am to have you.
+  </p>
+
+  <div class="card">
+    <p>
+      Maybe this year wasn't perfect. We had happy days,
+      difficult days, silly moments, and unforgettable memories.
+    </p>
+
+    <p>
+      But through it all, my favorite part was having you
+      as someone special in my life.
+    </p>
+
+    <div class="small-heart">♡</div>
+
+    <p>And now, let's look back at our beautiful year.</p>
+  </div>
+</section>
+
+<!-- PAGE 3: ALL 12 MONTHS -->
+
+<section class="page">
+  <h2>Our Year in Memories</h2>
+
+  <p class="subtitle">
+    Twelve months of us. Every photo is a little piece of my heart.
+  </p>
+
+  <div id="gallery"></div>
+
+  <footer>Every month, a new reason to love you. ♡</footer>
+</section>
+
+<!-- PAGE 4: LOVE LETTER -->
+
+<section class="page">
+  <h2>A Letter For You</h2>
+
+  <p class="subtitle">Something I want you to remember, always.</p>
+
+  <div class="letter">
+    My dearest love, ♡
+
+    <br><br>
+
+    As this year comes to an end, I just want to say thank you.
+    Thank you for being part of my days, for making me smile,
+    and for giving me memories I will always treasure.
+
+    <br><br>
+
+    I may not always have the perfect words, and I may not
+    always know how to express everything I feel. But I hope
+    you know that you mean so much to me.
+
+    <br><br>
+
+    I hope we continue making memories, laughing at silly
+    things, supporting each other, and choosing each other
+    through every season of life.
+
+    <br><br>
+
+    I don't know exactly what the future holds, but I hope
+    there will be many more pages with you in them.
+
+    <br><br>
+
+    Here's to more months, more years, more adventures,
+    and more reasons to smile together.
+
+    <br><br>
+
+    I love you. Always. ♡
+
+    <br><br>
+
+    Yours, with love. 💜
+  </div>
+</section>
+
+<!-- PAGE 5: SECRET MESSAGE -->
+
+<section class="page">
+  <h2>A Little Secret</h2>
+
+  <p class="subtitle">
+    I have one more thing to tell you...
+    Tap the heart below. ♡
+  </p>
+
+  <div class="secret-heart" onclick="revealSecret()">♥</div>
+
+  <div class="secret-message" id="secretMessage">
+
+    <h2 style="font-size:2.7rem">It's You ♡</h2>
+
+    <p>
+      Out of all the people in this world, you're the one
+      I want to keep making memories with.
+    </p>
+
+    <br>
+
+    <p>
+      If I could choose one person to experience all the
+      beautiful moments of life with, I would choose you
+      again and again.
+    </p>
+
+    <br>
+
+    <p>
+      You're my favorite notification, my favorite smile,
+      and my favorite person. 💜
+    </p>
+
+  </div>
+</section>
+
+<!-- PAGE 6: NEW YEAR -->
+
+<section class="page">
+  <div style="margin-top:10vh">
+
+    <div class="small-heart">✧ ♡ ✧</div>
+
+    <h1>Happy New Year!</h1>
+
+    <p class="subtitle">
+      Another year begins, and I hope it brings you
+      endless happiness, beautiful surprises, and dreams
+      that come true.
+    </p>
+
+    <div class="card">
+
+      <h2 style="font-size:3rem">To Us ♡</h2>
+
+      <p>
+        May we make more memories, take more pictures,
+        laugh a little louder, and love a little deeper.
+      </p>
+
+      <br>
+
+      <p>
+        <strong>
+          Thank you for being my favorite part of this year.
+        </strong>
+      </p>
+
+      <div class="small-heart">💜</div>
+
+      <p>Here's to another chapter of our story.</p>
+
+    </div>
+
+    <h2 style="font-size:3rem">I love you!</h2>
+
+  </div>
+</section>
+
+<!-- NAVIGATION -->
+
+<div class="navigation">
+  <button onclick="changePage(-1)" id="backButton">← Back</button>
+
+  <span id="pageNumber" style="font-size:12px;color:#795e91">
+    1 / 6
+  </span>
+
+  <button onclick="changePage(1)" id="nextButton">
+    Next →
+  </button>
+</div>
+
+<!-- PHOTO LIGHTBOX -->
+
+<div id="lightbox" onclick="closeLightbox()">
+  <button onclick="closeLightbox()">✕ Close</button>
+  <img id="lightboxImage" src="" alt="Our memory">
+</div>
+
+<script>
+
+/* ALL 12 MONTHS AND THEIR UNIQUE CAPTIONS */
+
+const months = [
+  {
+    name: "January",
+    message: "A beautiful beginning. The first pages of another chapter of us. ♡",
+    photos: [
+      ["january1.jpg", "The start of something beautiful", "A moment I'll always treasure."],
+      ["january2.jpg", "A little happiness", "You made this memory special."]
+    ]
+  },
+  {
+    name: "February",
+    message: "Falling for you all over again, in a hundred little ways. 💗",
+    photos: [
+      ["february1.jpg", "My sweetest Valentine", "Every moment with you feels special."],
+      ["february2.jpg", "A love worth remembering", "You make my heart smile."]
+    ]
+  },
+  {
+    name: "March",
+    message: "Little moments, big happiness. That's what being with you feels like. ✨",
+    photos: [
+      ["march1.jpg", "A day full of smiles", "Your happiness is my favorite sight."],
+      ["march2.jpg", "One for the memories", "A picture I'll never get tired of."]
+    ]
+  },
+  {
+    name: "April",
+    message: "Another chapter of us, filled with moments I wish I could relive. 🌷",
+    photos: [
+      ["april1.jpg", "A lovely little moment", "The simplest days become special with you."],
+      ["april2.jpg", "My favorite kind of day", "I'd choose this moment again."]
+    ]
+  },
+  {
+    name: "May",
+    message: "My favorite person, in my favorite memories. 💜",
+    photos: [
+      ["may1.jpg", "My favorite smile", "I hope I get to see it forever."],
+      ["may2.jpg", "A memory close to my heart", "You make ordinary moments magical."]
+    ]
+  },
+  {
+    name: "June",
+    message: "Half a year of memories, and still so much more to come. ♡",
+    photos: [
+      ["june1.jpg", "Halfway through our story", "And every page is worth keeping."],
+      ["june2.jpg", "A moment with you", "My heart is happiest here."]
+    ]
+  },
+  {
+    name: "July",
+    message: "Every moment with you matters, even the little ones.",
+    photos: [
+      ["july1.jpg", "A little piece of happiness", "This is one of my favorite memories."],
+      ["july2.jpg", "Together is my favorite place", "Anywhere feels better with you."]
+    ]
+  },
+  {
+    name: "August",
+    message: "Smiles I want to remember, moments I never want to forget. ♡",
+    photos: [
+      ["august1.jpg", "A smile worth a thousand pictures", "You make everything brighter."],
+      ["august2.jpg", "Our little adventure", "Another memory for our collection."]
+    ]
+  },
+  {
+    name: "September",
+    message: "You make life sweeter, and every day a little brighter. 🌸",
+    photos: [
+      ["september1.jpg", "My happy place", "Being with you feels like home."],
+      ["september2.jpg", "A September to remember", "I would keep this moment forever."]
+    ]
+  },
+  {
+    name: "October",
+    message: "My favorite kind of magic is having you in my life. ✨",
+    photos: [
+      ["october1.jpg", "A little bit of magic", "You make my world more beautiful."],
+      ["october2.jpg", "A moment made special", "Because it was shared with you."]
+    ]
+  },
+  {
+    name: "November",
+    message: "Grateful for every moment, every laugh, and every memory with you.",
+    photos: [
+      ["november1.jpg", "A heart full of gratitude", "Thank you for being you."],
+      ["november2.jpg", "One more memory to keep", "I am lucky to have you."]
+    ]
+  },
+  {
+    name: "December",
+    message: "The best part of my year is you. Here's to more memories together. ♡",
+    photos: [
+      ["december1.jpg", "Our year, beautifully remembered", "A perfect memory to end the year."],
+      ["december2.jpg", "My favorite part of the year", "And my wish is more years with you."]
+    ]
+  }
+];
+
+/* BUILD THE PHOTO GALLERY */
+
+const gallery = document.getElementById("gallery");
+
+months.forEach(month => {
+
+  const section = document.createElement("div");
+  section.className = "month-section";
+
+  const heading = document.createElement("div");
+  heading.className = "month-title";
+  heading.textContent = month.name;
+
+  const message = document.createElement("p");
+  message.className = "month-message";
+  message.textContent = month.message;
+
+  const photos = document.createElement("div");
+  photos.className = "month-photos";
+
+  month.photos.forEach(photo => {
+
+    const card = document.createElement("div");
+    card.className = "story-card";
+
+    const img = document.createElement("img");
+    img.src = "photos/" + photo[0];
+    img.alt = photo[1];
+    img.loading = "lazy";
+
+    img.onclick = () => openLightbox(img.src);
+
+    img.onerror = () => {
+      img.style.display = "none";
+
+      const placeholder = document.createElement("div");
+
+      placeholder.style.cssText =
+        "height:250px;background:#eadcf8;border-radius:13px;" +
+        "display:flex;align-items:center;justify-content:center;" +
+        "color:#80629b;font-size:12px;padding:12px;";
+
+      placeholder.textContent = "Add your photo here ♡";
+
+      card.insertBefore(placeholder, card.firstChild);
+    };
+
+    const title = document.createElement("h3");
+    title.textContent = photo[1];
+
+    const caption = document.createElement("p");
+    caption.textContent = photo[2];
+
+    card.appendChild(img);
+    card.appendChild(title);
+    card.appendChild(caption);
+
+    photos.appendChild(card);
+  });
+
+  section.appendChild(heading);
+  section.appendChild(message);
+  section.appendChild(photos);
+
+  gallery.appendChild(section);
+
+});
+
+/* PAGE NAVIGATION */
+
+let currentPage = 0;
+
+const pages = document.querySelectorAll(".page");
+
+function updatePage() {
+
+  pages.forEach((page, index) => {
+    page.classList.toggle("active", index === currentPage);
+  });
+
+  document.getElementById("pageNumber").textContent =
+    (currentPage + 1) + " / " + pages.length;
+
+  document.getElementById("progress").style.width =
+    ((currentPage + 1) / pages.length * 100) + "%";
+
+  document.getElementById("backButton").style.visibility =
+    currentPage === 0 ? "hidden" : "visible";
+
+  document.getElementById("nextButton").textContent =
+    currentPage === pages.length - 1
+      ? "Start again ♡"
+      : "Next →";
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function changePage(direction) {
+
+  if (currentPage === pages.length - 1 && direction === 1) {
+    currentPage = 0;
+  } else {
+    currentPage = Math.max(
+      0,
+      Math.min(pages.length - 1, currentPage + direction)
+    );
+  }
+
+  updatePage();
+}
+
+/* FIRST PAGE SURPRISE */
+
+function showWelcomeSurprise() {
+
+  document.getElementById("welcomeSurprise").style.display = "block";
+
+  document.getElementById("surpriseButton").style.display = "none";
+
+  const music = document.getElementById("music");
+
+  music.play().then(() => {
+    document.getElementById("musicButton").textContent =
+      "♫ Pause our song";
+  }).catch(() => {
+    document.getElementById("musicButton").textContent =
+      "♫ Play our song";
+  });
+
+}
+
+function openOurStory() {
+  currentPage = 1;
+  updatePage();
+}
+
+/* SECRET MESSAGE */
+
+function revealSecret() {
+  document.getElementById("secretMessage").style.display = "block";
+}
+
+/* PHOTO LIGHTBOX */
+
+function openLightbox(src) {
+  document.getElementById("lightboxImage").src = src;
+  document.getElementById("lightbox").style.display = "flex";
+}
+
+function closeLightbox() {
+  document.getElementById("lightbox").style.display = "none";
+}
+
+/* MUSIC CONTROL */
+
+const music = document.getElementById("music");
+
+function toggleMusic() {
+
+  const button = document.getElementById("musicButton");
+
+  if (music.paused) {
+
+    music.play().then(() => {
+      button.textContent = "♫ Pause our song";
+    }).catch(() => {
+      button.textContent = "♫ Play our song";
+    });
+
+  } else {
+
+    music.pause();
+    button.textContent = "♫ Play our song";
+
+  }
+
+}
+
+/* START WEBSITE */
+
+updatePage();
+
+</script>
+
+</body>
+</html>
